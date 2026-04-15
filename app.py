@@ -38,17 +38,10 @@ st.sidebar.title("📂 Upload Dataset")
 
 file = st.sidebar.file_uploader("Upload CSV or Excel", type=["csv", "xls", "xlsx"])
 
-if file is not None:
-    if file.name.endswith(".csv"):
-        df = pd.read_csv(file)
-    elif file.name.endswith(".xls") or file.name.endswith(".xlsx"):
-        df = pd.read_excel(file)
-    else:
-        st.error("Unsupported file format")
-        st.stop()
+if file.name.endswith(".xls"):
+    df = pd.read_csv(file)
 else:
-    st.warning("⚠️ Please upload a dataset")
-    st.stop()
+    df = pd.read_excel(file)
 
 # ---------------- TITLE ----------------
 st.title("🚀 ML Pipeline Dashboard")
